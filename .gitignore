@@ -1,0 +1,128 @@
+# ==========================================
+# Environment Variables & Local Secrets
+# ==========================================
+.env
+.env.local
+.env.*.local
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.local.json
+secrets.json
+
+# ==========================================
+# .NET / ASP.NET Core / C#
+# ==========================================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+Generated_Code/
+
+# ASP.NET Core scaffolding / DB migrations temp
+*.db-shm
+*.db-wal
+
+# ==========================================
+# Angular / Node.js / Tailwind
+# ==========================================
+node_modules/
+dist/
+tmp/
+out-tsc/
+bazel-out/
+.angular/
+.nx/
+.sass-cache/
+connect.lock
+typings/
+
+# Package manager logs & caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.eslintcache
+.stylelintcache
+
+# ==========================================
+# Testing
+# ==========================================
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage*.json
+coverage*.xml
+lcov.info
+
+# Playwright E2E
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# ==========================================
+# Logging & Local Docker Volumes
+# ==========================================
+[Ll]ogs/
+*.log
+docker-data/
+volumes/
+pgdata/
+mongodata/
+esdata/
+
+# ==========================================
+# IDEs & Editors
+# ==========================================
+# Visual Studio
+.vs/
+*.sln.iml
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# ==========================================
+# OS Generated Files
+# ==========================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# AGENTS.md
+PROJECT_BLUEPRINT.md
