@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DeVault.Application/DeVault.Application.csproj" />
+  <Project Path="DeVault.Domain/DeVault.Domain.csproj" />
+  <Project Path="DeVault.Infrastructure/DeVault.Infrastructure.csproj" />
+  <Project Path="DeVault.WebAPI/DeVault.WebAPI.csproj" />
+</Solution>
