@@ -21,8 +21,8 @@
             return new User
             {
                 Id = Guid.CreateVersion7(),
-                Username = username,
-                Email = email,
+                Username = username.Trim(),
+                Email = email.Trim().ToLowerInvariant(),
                 PasswordHash = passwordHash,
                 CreatedAt = DateTime.UtcNow
             };

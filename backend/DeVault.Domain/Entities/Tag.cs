@@ -19,7 +19,7 @@
             {
                 Id = Guid.CreateVersion7(),
                 Name = name.Trim(),
-                Slug = name.Trim()
+                Slug = slug.Trim().ToLowerInvariant()
             };
         }
     }
