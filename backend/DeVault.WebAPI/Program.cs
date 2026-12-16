@@ -1,4 +1,5 @@
 using DeVault.Application;
+using DeVault.Infrastructure;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -13,6 +14,7 @@ try {
 
     // Add services to the container.
     builder.Services.AddApplication();
+    builder.Services.AddInfrastructure(builder.Configuration);
 
     builder.Services.AddControllers();
 
@@ -26,7 +28,7 @@ try {
         app.MapOpenApi();
         app.MapScalarApiReference();
     }
-
+    
     app.UseSerilogRequestLogging();
 
     app.UseHttpsRedirection();
