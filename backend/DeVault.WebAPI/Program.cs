@@ -1,5 +1,6 @@
 using DeVault.Application;
 using DeVault.Infrastructure;
+using DeVault.WebAPI.Infrastructure;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -18,6 +19,9 @@ try {
 
     builder.Services.AddControllers();
 
+    builder.Services.AddProblemDetails();
+    builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
     builder.Services.AddOpenApi();
 
     var app = builder.Build();
@@ -30,6 +34,8 @@ try {
     }
     
     app.UseSerilogRequestLogging();
+
+    app.UseExceptionHandler();
 
     app.UseHttpsRedirection();
 

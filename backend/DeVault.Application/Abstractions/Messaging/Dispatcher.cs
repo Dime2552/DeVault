@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DeVault.Application.Abstractions.Messaging
 {
@@ -29,6 +30,20 @@ namespace DeVault.Application.Abstractions.Messaging
             return wrapper.HandleAsync(query, serviceProvider, ct);
         }
 
+        private static async Task ValidateAsync<TRequest>(TRequest request, IServiceProvider sp, CancellationToken ct)
+        {
+            var validators = sp.GetServices<IValidator<TRequest>>().ToList();
+            if (validators.Count == 0) return;
+
+            var context = new ValidationContext<TRequest>(request);
+            var results = await Task.WhenAll(validators.Select(v => v.ValidateAsync(context, ct)));
+
+            var failures = results.SelectMany(r => r.Errors).Where(f => f is not null).ToList();
+
+            if (failures.Count > 0)
+                throw new ValidationException(failures);
+        }
+
         // --- Wrappers that bridge runtime type -> compile-time generic type ---
 
         private abstract class CommandHandlerWrapper<TResponse>
@@ -39,10 +54,13 @@ namespace DeVault.Application.Abstractions.Messaging
         private sealed class CommandHandlerWrapperImpl<TCommand, TResponse> : CommandHandlerWrapper<TResponse>
             where TCommand : ICommand<TResponse>
         {
-            public override Task<TResponse> HandleAsync(ICommand<TResponse> command, IServiceProvider sp, CancellationToken ct)
+            public override async Task<TResponse> HandleAsync(ICommand<TResponse> command, IServiceProvider sp, CancellationToken ct)
             {
+                var typedCommand = (TCommand)command;
+                await ValidateAsync(typedCommand, sp, ct);
+
                 var handler = sp.GetRequiredService<ICommandHandler<TCommand, TResponse>>();
-                return handler.HandleAsync((TCommand)command, ct);
+                return await handler.HandleAsync(typedCommand, ct);
             }
         }
 
@@ -54,10 +72,13 @@ namespace DeVault.Application.Abstractions.Messaging
         private sealed class QueryHandlerWrapperImpl<TQuery, TResponse> : QueryHandlerWrapper<TResponse>
             where TQuery : IQuery<TResponse>
         {
-            public override Task<TResponse> HandleAsync(IQuery<TResponse> query, IServiceProvider sp, CancellationToken ct)
+            public override async Task<TResponse> HandleAsync(IQuery<TResponse> query, IServiceProvider sp, CancellationToken ct)
             {
+                var typedQuery = (TQuery)query;
+                await ValidateAsync(typedQuery, sp, ct);
+
                 var handler = sp.GetRequiredService<IQueryHandler<TQuery, TResponse>>();
-                return handler.HandleAsync((TQuery)query, ct);
+                return await handler.HandleAsync(typedQuery, ct);
             }
         }
     }
